@@ -8,10 +8,14 @@
 import SwiftUI
 
 struct ReservationForm: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     @State private var userName = ""
+    @State private var phoneNumber = ""
     @State private var guestCount = 1
     @State private var children = 0
     @State private var occasion = ""
+    @State private var outdoorSeating = false
 
     var body: some View {
         Form {
@@ -24,20 +28,44 @@ struct ReservationForm: View {
                         .accessibilityLabel("Little Lemon")
 
                     Text("Reservation form")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .font(.system(.title3, design: .serif))
                 }
                 .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(LittleLemonTheme.olive)
+                .listRowBackground(LittleLemonTheme.parchment)
             }
-
+//reservation details
             Section("Reservation Details") {
                 TextField("Name", text: $userName)
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled(true)
 
+                TextField("Phone number", text: $phoneNumber)
+                    .textContentType(.telephoneNumber)
+                #if os(iOS)
+                    .keyboardType(.phonePad)
+                #endif
+
+                if phoneNumber.isEmpty {
+                    Text("Phone number is required.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                } else if phoneNumber.filter(\.isNumber).count < 10 {
+                    Text("Enter at least 10 digits.")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                } else {
+                    Text("Looks good!")
+                        .font(.footnote)
+                        .foregroundStyle(.green)
+                }
+
                 Stepper("Guests: \(guestCount)", value: $guestCount, in: 1...10)
                 if guestCount >= 8 {
-                    Text("Large group — please call ahead.")
+                    Text("Large group — we'll do our best to accommodate you; please call ahead.")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
                 }
 
                 Stepper("Children: \(children)", value: $children, in: 0...5)
@@ -46,16 +74,41 @@ struct ReservationForm: View {
                 }
 
                 TextField("Occasion (Birthday, Anniversary, etc.)", text: $occasion)
+                Toggle("Outdoor seating", isOn: $outdoorSeating)
             }
 
             Section("Reservation Summary") {
-                Text("Name: \(userName)")
-                Text("Guests: \(guestCount)")
-                Text("Children: \(children)")
-                Text("Occasion: \(occasion)")
+                VStack(spacing: 12) {
+                    summaryRow("Name", value: userName)
+                    summaryRow("Phone number", value: phoneNumber)
+                    summaryRow("Guests", value: String(guestCount))
+                    summaryRow("Children", value: String(children))
+                    summaryRow("Occasion", value: occasion)
+                    summaryRow("Outdoor seating", value: outdoorSeating ? "Yes" : "No")
+                }
+                .padding(.vertical, 6)
             }
         }
+        .scrollDismissesKeyboard(.immediately)
+        .scrollContentBackground(.hidden)
+        .background {
+            if colorScheme == .light {
+                LittleLemonTheme.parchment.ignoresSafeArea()
+            }
+        }
+        .tint(colorScheme == .light ? LittleLemonTheme.olive : LittleLemonTheme.parchment)
         .navigationTitle("Reserve a Table")
+    }
+
+    private func summaryRow(_ label: String, value: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(label)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            Text(value.isEmpty ? "—" : value)
+                .multilineTextAlignment(.trailing)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

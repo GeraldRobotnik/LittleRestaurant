@@ -9,26 +9,48 @@ import SwiftUI
 
 struct AboutView: View {
     var body: some View {
-        VStack(spacing: 16) {
-            Text("About Little Lemon")
-                .font(.largeTitle)
-                .bold()
-            Text("Little Lemon serves seasonal Mediterranean dishes inspired by family recipes.")
+        ScrollView {
+            VStack(spacing: 24) {
+                Image("LittleLemonLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 260)
+                    .accessibilityLabel("Little Lemon")
+
+                VStack(spacing: 14) {
+                    Text("About Little Lemon")
+                        .font(LittleLemonTheme.heading)
+                        .accessibilityAddTraits(.isHeader)
+
+                    Text("Little Lemon serves seasonal Mediterranean dishes inspired by family recipes.")
+                        .font(.body)
+                }
                 .multilineTextAlignment(.center)
-            
-            HStack(spacing:20) {
-                Image(systemName: "fork.knife")
-                Image(systemName: "leaf")
-                Image(systemName: "map")
+
+                HStack(spacing: 24) {
+                    Image(systemName: "fork.knife")
+                    Image(systemName: "leaf")
+                    Image(systemName: "map")
+                }
+                .font(.title2)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity)
+                .foregroundStyle(LittleLemonTheme.parchment)
+                .background(LittleLemonTheme.olive, in: RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
             }
-            .font(.title2)
+            .foregroundStyle(LittleLemonTheme.olive)
+            .frame(maxWidth: 420)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 32)
+            .frame(maxWidth: .infinity)
         }
-        .padding()
+        .background(LittleLemonTheme.parchment.ignoresSafeArea())
     }
 }
-    
-    
-    #Preview {
+
+#Preview {
+    NavigationStack {
         AboutView()
     }
-
+}
