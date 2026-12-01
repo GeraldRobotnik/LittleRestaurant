@@ -5,69 +5,118 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 18) {
                     Image("LittleLemonLogo")
                         .resizable()
                         .scaledToFit()
-                        .frame(maxWidth: 260)
+                        .frame(maxWidth: 172, maxHeight: 58)
                         .accessibilityLabel("Little Lemon")
 
-                    VStack(spacing: 0) {
-                        Image("LittleLemonDinner")
-                            .resizable()
-                            .scaledToFit()
-                            .accessibilityLabel("Diners sharing a meal around a wooden table")
+                    dinnerHero
 
-                        Text("EAT\nSLEEP\nLEMON")
-                            .font(.system(.title, design: .monospaced, weight: .black))
-                            .tracking(6)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .foregroundStyle(LittleLemonTheme.parchment)
-                            .background(LittleLemonTheme.olive)
-                            .accessibilityLabel("Eat, sleep, lemon")
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-
-                    VStack(spacing: 14) {
-                        Text("Seasonal Mediterranean cooking")
-                            .font(LittleLemonTheme.heading)
-                            .accessibilityAddTraits(.isHeader)
-
-                        Text("Family recipes, fresh herbs, and a squeeze of lemon.")
-                            .font(.body)
-                    }
-                    .multilineTextAlignment(.center)
-
-                    VStack(spacing: 16) {
+                    VStack(spacing: 6) {
                         NavigationLink {
                             ReservationForm()
                         } label: {
                             Text("Reserve a Table")
-                                .font(.headline)
+                                .font(LittleLemonTheme.display(19, relativeTo: .headline))
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .padding(.vertical, 5)
-                                .foregroundStyle(.white)
-                                .background(LittleLemonTheme.olive, in: RoundedRectangle(cornerRadius: 8))
+                                .padding(.vertical, 7)
+                                .foregroundStyle(LittleLemonTheme.parchment)
+                                .background(LittleLemonTheme.olive, in: RoundedRectangle(cornerRadius: 4))
                         }
                         .buttonStyle(.plain)
 
-                        NavigationLink("About Little Lemon") {
-                            AboutView()
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 16) {
+                                billLink
+                                Rectangle()
+                                    .fill(LittleLemonTheme.brass)
+                                    .frame(width: 1, height: 14)
+                                aboutLink
+                            }
+                            .fixedSize(horizontal: true, vertical: false)
+
+                            VStack(spacing: 0) {
+                                billLink
+                                aboutLink
+                            }
                         }
                         .font(.subheadline.weight(.semibold))
-                        .padding(.vertical, 12)
                     }
+
                 }
                 .foregroundStyle(LittleLemonTheme.olive)
                 .tint(LittleLemonTheme.olive)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 14)
                 .frame(maxWidth: 420)
-                .padding(.horizontal, 28)
-                .padding(.vertical, 32)
                 .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
             .background(LittleLemonTheme.parchment.ignoresSafeArea())
+        }
+    }
+
+    private var dinnerHero: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Spacer(minLength: 130)
+
+            Rectangle()
+                .fill(LittleLemonTheme.brass)
+                .frame(width: 35, height: 2)
+                .accessibilityHidden(true)
+
+            Text("Seasonal Mediterranean cooking")
+                .font(LittleLemonTheme.display(34, relativeTo: .largeTitle))
+                .accessibilityAddTraits(.isHeader)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, minHeight: 300, alignment: .bottomLeading)
+        .foregroundStyle(LittleLemonTheme.parchment)
+        .background {
+            GeometryReader { geometry in
+                Image("LittleLemonDinner")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+            }
+            .overlay {
+                LinearGradient(
+                    stops: [
+                        .init(color: LittleLemonTheme.olive.opacity(0.05), location: 0),
+                        .init(color: LittleLemonTheme.olive.opacity(0.65), location: 0.55),
+                        .init(color: LittleLemonTheme.olive, location: 1)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+            .accessibilityHidden(true)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 4))
+    }
+
+    private var billLink: some View {
+        NavigationLink {
+            BillCalculatorView()
+        } label: {
+            Text("Bill Calculator")
+                .padding(.horizontal, 8)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+    }
+
+    private var aboutLink: some View {
+        NavigationLink {
+            AboutView()
+        } label: {
+            Text("About Little Lemon")
+                .padding(.horizontal, 8)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
     }
 }

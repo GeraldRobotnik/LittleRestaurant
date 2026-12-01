@@ -12,7 +12,7 @@ struct ReservationForm: View {
 
     @State private var userName = ""
     @State private var phoneNumber = ""
-    @State private var guestCount = 1
+    @State private var adults = 1
     @State private var children = 0
     @State private var occasion = ""
     @State private var outdoorSeating = false
@@ -61,14 +61,17 @@ struct ReservationForm: View {
                         .foregroundStyle(.green)
                 }
 
-                Stepper("Guests: \(guestCount)", value: $guestCount, in: 1...10)
-                if guestCount >= 8 {
+                Stepper("Adults: \(adults)", value: $adults, in: 1...10)
+                Stepper("Children: \(children)", value: $children, in: 0...5)
+                NavigationLink("Estimate your bill") {
+                    BillCalculatorView(adults: adults, children: children)
+                }
+
+                if adults + children >= 8 {
                     Text("Large group — we'll do our best to accommodate you; please call ahead.")
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 }
-
-                Stepper("Children: \(children)", value: $children, in: 0...5)
                 if children > 0 {
                     Text("High chairs are available on request.")
                 }
@@ -81,7 +84,7 @@ struct ReservationForm: View {
                 VStack(spacing: 12) {
                     summaryRow("Name", value: userName)
                     summaryRow("Phone number", value: phoneNumber)
-                    summaryRow("Guests", value: String(guestCount))
+                    summaryRow("Adults", value: String(adults))
                     summaryRow("Children", value: String(children))
                     summaryRow("Occasion", value: occasion)
                     summaryRow("Outdoor seating", value: outdoorSeating ? "Yes" : "No")
