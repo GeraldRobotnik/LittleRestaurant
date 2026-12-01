@@ -5,7 +5,7 @@ import SwiftUI
 struct Lemon_RestaurantApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+           ContentView()
         }
     }
 }
