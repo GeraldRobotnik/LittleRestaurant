@@ -7,7 +7,11 @@
 
 import Playgrounds
 
+// MARK: - Swift practice with functions
+
+// These calls print examples in the Xcode playground independently of the app UI.
 #Playground {
+    // Empty parentheses mean the caller passes no inputs.
     // Example 1: No parameters or return value.
     func printWelcome() {
         print("Hello Cohort 15")
@@ -15,6 +19,7 @@ import Playgrounds
 
     printWelcome()
 
+    // person is the parameter; the value "Mark" at the call site is the argument.
     // Example 2: One parameter and a String return value.
     func greet(person: String) -> String {
         return "Hello " + person + "!"
@@ -23,6 +28,7 @@ import Playgrounds
     let message = greet(person: "Mark")
     print(message)
 
+    // The type after -> describes the value returned to the caller.
     // Example 3: Two parameters and an Int return value.
     func add(number1: Int, number2: Int) -> Int {
         return number1 + number2
@@ -31,11 +37,14 @@ import Playgrounds
     let result = add(number1: -2, number2: -6)
     print(result)
 
+    // MARK: MiniChallenge 1 and PipeTrace
+
     // MiniChallenge 1: Return and print a personalized welcome.
     func welcomeStudent(name: String) -> String {
         return "Welcome, \(name)! Ready to learn Swift?"
     }
 
+    // The function builds the string; the caller decides to print it.
     let welcomeMessage = welcomeStudent(name: "Mark")
     print(welcomeMessage)
 
@@ -47,6 +56,9 @@ import Playgrounds
     let segmentMessage = pipeTraceMessage(segmentID: "P-104")
     print(segmentMessage)
 
+    // MARK: MiniChallenge 2 and PipeTrace
+
+    // Check zero first because it also satisfies the later <= 15 condition.
     // MiniChallenge 2: Pick a delivery message based on the estimated time.
     func deliveryStatus(minutes: Int) -> String {
         if minutes == 0 {
@@ -66,6 +78,7 @@ import Playgrounds
     print(deliveryStatus(minutes: 60))
 
     // Secondary example (PipeTrace): Pick a message based on the inspection date.
+    // Check overdue and due today before the seven-day range.
     func inspectionStatus(segmentID: String, daysUntilInspection: Int) -> String {
         if daysUntilInspection < 0 {
             return "\(segmentID) is overdue for inspection."

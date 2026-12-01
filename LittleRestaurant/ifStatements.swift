@@ -6,7 +6,7 @@
 //
 
 /*
- ------ IF STATEMENTS -----
+ IF, ELSE IF, AND ELSE
  
  -- Syntax --
  
@@ -15,16 +15,19 @@
  } else if condition2 {
     // this block runs if condition1 is false and condition2 is true
  } else {
- //this block runs if non of the above conditions are true
+    // This block runs when neither condition is true.
  }
  
  
  */
 import Playgrounds
 
+// MARK: - Swift practice with conditions
+
 #Playground {
     
     
+    // Example 1: A party at exactly capacity still fits because the check uses >.
     var guests:Int = 10
     
     let capacity = 10
@@ -37,11 +40,8 @@ import Playgrounds
     }
     
     /*
-     Example 2
-     rating >= 4.5 - excellent
-     rating >= 3.5 - good
-     
-     Need Improvement
+     Example 2: Check the highest rating threshold first.
+     A rating of 4.2 skips the first branch and prints Good.
      
      
      
@@ -58,7 +58,7 @@ import Playgrounds
     }
     
 /*
- example 3
+ Example 3: String equality is case-sensitive, so mike and Mike differ.
  */
 
 
@@ -73,7 +73,7 @@ else {
 
 
 
-//exxample 4
+// Example 4: Use if/else when choosing between the two price categories.
 
 let price:Double = 12.0
 
@@ -85,6 +85,7 @@ if price > 10 {
 }
 
 
-// ternary operator
+// The ternary operator uses condition ? trueExpression : falseExpression.
+// This repeats the decision above in a single expression.
 price > 10 ? print("Premium") : print("Regular")
 }

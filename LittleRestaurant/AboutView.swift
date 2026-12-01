@@ -7,16 +7,20 @@
 
 import SwiftUI
 
+// MARK: - Restaurant information
+
 struct AboutView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
+                // This name refers to an image in Assets.xcassets.
                 Image("LittleLemonLogo")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 260)
                     .accessibilityLabel("Little Lemon")
 
+                // VStack puts the heading and description on separate lines.
                 VStack(spacing: 14) {
                     Text("About Little Lemon")
                         .font(LittleLemonTheme.heading)
@@ -27,6 +31,7 @@ struct AboutView: View {
                 }
                 .multilineTextAlignment(.center)
 
+                // HStack places the SF Symbols side by side. VoiceOver skips these decorative icons.
                 HStack(spacing: 24) {
                     Image(systemName: "fork.knife")
                     Image(systemName: "leaf")
@@ -48,6 +53,8 @@ struct AboutView: View {
         .background(LittleLemonTheme.parchment.ignoresSafeArea())
     }
 }
+
+// MARK: - Xcode preview
 
 #Preview {
     NavigationStack {

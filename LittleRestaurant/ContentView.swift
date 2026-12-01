@@ -1,9 +1,13 @@
 import SwiftUI
 import Playgrounds
 
+// MARK: - Home screen
+
 struct ContentView: View {
     var body: some View {
+        // NavigationStack keeps track of the current screen and handles back navigation.
         NavigationStack {
+            // Scrolling gives larger text room when the layout needs extra height.
             ScrollView {
                 VStack(spacing: 18) {
                     Image("LittleLemonLogo")
@@ -14,6 +18,7 @@ struct ContentView: View {
 
                     dinnerHero
 
+                    // The reservation is the primary action. The other links sit below it.
                     VStack(spacing: 6) {
                         NavigationLink {
                             ReservationForm()
@@ -27,6 +32,7 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
 
+                        // SwiftUI tries the horizontal links first and stacks them if they do not fit.
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 16) {
                                 billLink
@@ -58,6 +64,8 @@ struct ContentView: View {
         }
     }
 
+    // MARK: - Dinner photo and headline
+
     private var dinnerHero: some View {
         VStack(alignment: .leading, spacing: 12) {
             Spacer(minLength: 130)
@@ -75,6 +83,7 @@ struct ContentView: View {
         .frame(maxWidth: .infinity, minHeight: 300, alignment: .bottomLeading)
         .foregroundStyle(LittleLemonTheme.parchment)
         .background {
+            // Use the hero's measured size to crop the photo without stretching it.
             GeometryReader { geometry in
                 Image("LittleLemonDinner")
                     .resizable()
@@ -82,6 +91,7 @@ struct ContentView: View {
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .clipped()
             }
+            // The dark end of the gradient keeps the headline readable over the photo.
             .overlay {
                 LinearGradient(
                     stops: [
@@ -98,6 +108,9 @@ struct ContentView: View {
         .clipShape(RoundedRectangle(cornerRadius: 4))
     }
 
+    // MARK: - Secondary navigation
+
+    // Opening the calculator from home uses its default guest counts.
     private var billLink: some View {
         NavigationLink {
             BillCalculatorView()
@@ -121,10 +134,14 @@ struct ContentView: View {
     }
 }
 
+// MARK: - Xcode preview and Swift practice
+
+// A preview renders this view independently in Xcode's canvas.
 #Preview {
     ContentView()
 }
     
+// This playground expression runs separately from the home screen.
 #Playground {
     _ = 1+2
 }
