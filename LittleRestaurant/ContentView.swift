@@ -18,6 +18,14 @@ struct ContentView: View {
 
                     dinnerHero
 
+                    NavigationLink {
+                        DataListView()
+                    } label: {
+                        Label("View Menu", systemImage: "list.bullet")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minHeight: 44)
+                    }
+
                     // The reservation is the primary action. The other links sit below it.
                     VStack(spacing: 6) {
                         NavigationLink {
