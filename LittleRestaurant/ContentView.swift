@@ -1,70 +1,52 @@
 import SwiftUI
-import Playgrounds
 
-// MARK: - Home screen
-
-struct ContentView: View {
+/// Main navigation hub for the Little Lemon app.
+struct MenuView: View {
     var body: some View {
-        // NavigationStack keeps track of the current screen and handles back navigation.
         NavigationStack {
-            // Scrolling gives larger text room when the layout needs extra height.
             ScrollView {
                 VStack(spacing: 18) {
-                    Image("LittleLemonLogo")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: 172, maxHeight: 58)
-                        .accessibilityLabel("Little Lemon")
+                    VStack(spacing: 8) {
+                        Text("Lemon Restaurant")
+                            .font(.system(size: 38, weight: .bold, design: .rounded))
+                            .multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
 
-                    dinnerHero
+                        Text("Your favorite food")
+                            .font(.title3.weight(.semibold))
 
-                    NavigationLink {
-                        DataListView()
-                    } label: {
-                        Label("View Menu", systemImage: "list.bullet")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(minHeight: 44)
+                        Image(systemName: "fork.knife")
+                            .font(.system(size: 72, weight: .medium))
+                            .padding(.top, 12)
+                            .accessibilityHidden(true)
                     }
+                    .foregroundStyle(LittleLemonTheme.olive)
+                    .padding(.bottom, 8)
 
-                    // The reservation is the primary action. The other links sit below it.
-                    VStack(spacing: 6) {
-                        NavigationLink {
+                    VStack(spacing: 14) {
+                        menuLink("Drink Size", symbol: "cup.and.saucer.fill") {
+                            DrinkSizeSwitcher()
+                        }
+
+                        menuLink("Data List View", symbol: "list.bullet") {
+                            DataListView()
+                        }
+
+                        menuLink("Restaurant Info", symbol: "fork.knife.circle.fill") {
+                            RestaurantInfoView()
+                        }
+
+                        menuLink("Bill Calculator", symbol: "wallet.bifold.fill") {
+                            BillCalculatorView()
+                        }
+
+                        menuLink("Reservations", symbol: "calendar") {
                             ReservationForm()
-                        } label: {
-                            Text("Reserve a Table")
-                                .font(LittleLemonTheme.display(19, relativeTo: .headline))
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                                .padding(.vertical, 7)
-                                .foregroundStyle(LittleLemonTheme.parchment)
-                                .background(LittleLemonTheme.olive, in: RoundedRectangle(cornerRadius: 4))
                         }
-                        .buttonStyle(.plain)
-
-                        // SwiftUI tries the horizontal links first and stacks them if they do not fit.
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 16) {
-                                billLink
-                                Rectangle()
-                                    .fill(LittleLemonTheme.brass)
-                                    .frame(width: 1, height: 14)
-                                aboutLink
-                            }
-                            .fixedSize(horizontal: true, vertical: false)
-
-                            VStack(spacing: 0) {
-                                billLink
-                                aboutLink
-                            }
-                        }
-                        .font(.subheadline.weight(.semibold))
                     }
-
                 }
-                .foregroundStyle(LittleLemonTheme.olive)
-                .tint(LittleLemonTheme.olive)
-                .padding(.horizontal, 24)
-                .padding(.vertical, 14)
-                .frame(maxWidth: 420)
+                .padding(24)
+                .frame(maxWidth: 460)
                 .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -72,84 +54,33 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - Dinner photo and headline
+    private func menuLink<Destination: View>(
+        _ title: String,
+        symbol: String,
+        @ViewBuilder destination: () -> Destination
+    ) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.system(size: 24, weight: .semibold))
+                    .frame(width: 32)
 
-    private var dinnerHero: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Spacer(minLength: 130)
+                Text(title)
+                    .font(.headline)
 
-            Rectangle()
-                .fill(LittleLemonTheme.brass)
-                .frame(width: 35, height: 2)
-                .accessibilityHidden(true)
-
-            Text("Seasonal Mediterranean cooking")
-                .font(LittleLemonTheme.display(34, relativeTo: .largeTitle))
-                .accessibilityAddTraits(.isHeader)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, minHeight: 300, alignment: .bottomLeading)
-        .foregroundStyle(LittleLemonTheme.parchment)
-        .background {
-            // Use the hero's measured size to crop the photo without stretching it.
-            GeometryReader { geometry in
-                Image("LittleLemonDinner")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: geometry.size.width, height: geometry.size.height)
-                    .clipped()
+                Spacer(minLength: 0)
             }
-            // The dark end of the gradient keeps the headline readable over the photo.
-            .overlay {
-                LinearGradient(
-                    stops: [
-                        .init(color: LittleLemonTheme.olive.opacity(0.05), location: 0),
-                        .init(color: LittleLemonTheme.olive.opacity(0.65), location: 0.55),
-                        .init(color: LittleLemonTheme.olive, location: 1)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            }
-            .accessibilityHidden(true)
+            .padding()
+            .foregroundStyle(LittleLemonTheme.parchment)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(LittleLemonTheme.olive)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
         }
-        .clipShape(RoundedRectangle(cornerRadius: 4))
-    }
-
-    // MARK: - Secondary navigation
-
-    // Opening the calculator from home uses its default guest counts.
-    private var billLink: some View {
-        NavigationLink {
-            BillCalculatorView()
-        } label: {
-            Text("Bill Calculator")
-                .padding(.horizontal, 8)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-        }
-    }
-
-    private var aboutLink: some View {
-        NavigationLink {
-            AboutView()
-        } label: {
-            Text("About Little Lemon")
-                .padding(.horizontal, 8)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-        }
+        .buttonStyle(.plain)
     }
 }
 
-// MARK: - Xcode preview and Swift practice
-
-// A preview renders this view independently in Xcode's canvas.
 #Preview {
-    ContentView()
-}
-    
-// This playground expression runs separately from the home screen.
-#Playground {
-    _ = 1+2
+    MenuView()
 }
