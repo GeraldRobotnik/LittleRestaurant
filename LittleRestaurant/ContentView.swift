@@ -32,6 +32,10 @@ struct MenuView: View {
                             DataListView()
                         }
 
+                        menuLink("Featured Dish", symbol: "fork.knife") {
+                            DishDetailView(dish: Self.featuredDish)
+                        }
+
                         menuLink("Restaurant Info", symbol: "fork.knife.circle.fill") {
                             RestaurantInfoView()
                         }
@@ -79,6 +83,14 @@ struct MenuView: View {
         }
         .buttonStyle(.plain)
     }
+
+    private static let featuredDish = Dish(
+        name: "Lemon Chicken",
+        category: "Main Course",
+        price: 18.50,
+        description: "Grilled chicken with fresh lemon, herbs, and seasonal vegetables.",
+        imageName: "LittleLemonDinner"
+    )
 }
 
 #Preview {
