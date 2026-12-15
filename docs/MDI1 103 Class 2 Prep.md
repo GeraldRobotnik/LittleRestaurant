@@ -18,9 +18,11 @@ Supplemental material also covers SwiftUI `@State` vs `@Binding`, with a video a
 
 A useful mental model for `@State`/`@Binding`: the view that owns a value stores it in `@State`; a child that needs to read and change that same value receives a `@Binding`.
 
-## Next assignment preview
+## Class 2 Assignment 2 — DishListView
 
-Class 2's assignment is `DishListView`, due by Class 3. It asks for an array of at least eight `Dish` values, using the five categories Breakfast, Salads, Main Courses, Desserts, and Drinks. This builds directly on the `Dish` struct from Class 1. Wait for the lesson's expected list layout and any instructor-specific details before finalizing the submission.
+Assignment 2 asks for an array of at least eight `Dish` values, using the five categories Breakfast, Salads, Main Courses, Desserts, and Drinks. The build now contains 10 dishes (two per category) in `DishListView.swift`; each row opens the existing `DishDetailView`. The list is linked from the home menu.
+
+The iPhone Simulator build succeeded, and I verified the five sections and a dish-to-detail navigation in Device Hub. The assignment submission draft and simulator evidence are saved in the course iCloud folder under `MDI1 103 - Week 2`.
 
 ## Bring to class
 

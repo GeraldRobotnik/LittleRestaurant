@@ -15,13 +15,7 @@ struct DishDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Image(dish.imageName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 250)
-                    .frame(maxWidth: .infinity)
-                    .clipped()
-                    .accessibilityLabel("Photo of \(dish.name)")
+                dishArtwork
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text(dish.category.uppercased())
@@ -49,6 +43,27 @@ struct DishDetailView: View {
         .background(LittleLemonTheme.parchment.ignoresSafeArea())
         .navigationTitle(dish.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private var dishArtwork: some View {
+        if dish.imageName.hasPrefix("sf:") {
+            Image(systemName: String(dish.imageName.dropFirst(3)))
+                .font(.system(size: 104, weight: .regular))
+                .foregroundStyle(LittleLemonTheme.olive)
+                .frame(maxWidth: .infinity)
+                .frame(height: 250)
+                .background(LittleLemonTheme.parchment)
+                .accessibilityLabel("Illustration for \(dish.name)")
+        } else {
+            Image(dish.imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(height: 250)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                .accessibilityLabel("Photo of \(dish.name)")
+        }
     }
 }
 

@@ -24,6 +24,10 @@ struct MenuView: View {
                     .padding(.bottom, 8)
 
                     VStack(spacing: 14) {
+                        menuLink("Dish List", symbol: "list.bullet.rectangle") {
+                            DishListView()
+                        }
+
                         menuLink("Drink Size", symbol: "cup.and.saucer.fill") {
                             DrinkSizeSwitcher()
                         }
