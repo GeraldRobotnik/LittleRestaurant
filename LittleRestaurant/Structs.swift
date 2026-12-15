@@ -1,7 +1,7 @@
 import Playgrounds
 
-#Playground("Class 2: Structs mini-challenge") {
-    // A struct groups related values into one reusable type.
+#Playground("Class 2: Structs and Movie array") {
+    // A struct groups related properties and behavior into one reusable type.
     struct Movie {
         let title: String
         let director: String
@@ -9,34 +9,41 @@ import Playgrounds
         let genre: String
 
         func printDetails() {
-            print("Title: \(title), Director: \(director), Genre: \(genre)")
+            print("title: \(title), Director: \(director), Genre: \(genre)")
         }
     }
 
-    // Three value instances satisfy the challenge and show different data.
-    let spiritedAway = Movie(
-        title: "Spirited Away",
-        director: "Hayao Miyazaki",
-        year: 2001,
-        genre: "Animation"
+    // Create the three Movie values shown in the class example.
+    let interstellar = Movie(
+        title: "Interstellar",
+        director: "Christopher Nolan",
+        year: 2014,
+        genre: "Sci-fi"
     )
 
-    let hiddenFigures = Movie(
-        title: "Hidden Figures",
-        director: "Theodore Melfi",
-        year: 2016,
-        genre: "Drama"
+    let darkKnight = Movie(
+        title: "The Dark Knight",
+        director: "Christopher Nolan",
+        year: 2008,
+        genre: "Action"
     )
 
-    let coco = Movie(
-        title: "Coco",
-        director: "Lee Unkrich",
-        year: 2017,
-        genre: "Animation"
+    let toyStory = Movie(
+        title: "Toy Story",
+        director: "John Lasseter",
+        year: 1995,
+        genre: "Animated"
     )
 
-    // Call the method once for each Movie instance.
-    spiritedAway.printDetails()
-    hiddenFigures.printDetails()
-    coco.printDetails()
+    // First call printDetails() once for each value.
+    interstellar.printDetails()
+    darkKnight.printDetails()
+    toyStory.printDetails()
+
+    // Store the same values in an array, then call the method in a loop.
+    let movies = [interstellar, darkKnight, toyStory]
+
+    for movie in movies {
+        movie.printDetails()
+    }
 }
