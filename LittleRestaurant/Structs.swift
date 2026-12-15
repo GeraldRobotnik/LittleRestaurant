@@ -9,7 +9,7 @@ import Playgrounds
         let genre: String
 
         func printDetails() {
-            print("Title: \(title), Director: \(director), Year: \(year), Genre: \(genre)")
+            print("Title: \(title), Director: \(director), Genre: \(genre)")
         }
     }
 
