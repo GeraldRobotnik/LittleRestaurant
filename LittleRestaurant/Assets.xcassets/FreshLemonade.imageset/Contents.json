@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "FreshLemonade.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

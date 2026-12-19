@@ -4,7 +4,7 @@
 
 Canvas covered arrays and dictionaries: ordered collections, key/value lookups, iteration, and organizing data. Class 1's graded build is `DishDetailView`: model one dish with `name`, `category`, `price`, `description`, and `imageName`, then render it in a scrollable SwiftUI detail screen.
 
-**Project status:** `Dish` and `DishDetailView` are implemented and linked from the Little Lemon menu. The iOS Simulator build succeeded and the app launched on iPhone 18 Pro Max.
+**Project status:** `Dish` and `DishDetailView` are implemented and linked from the Little Lemon menu. The detail view supports bundled dish photos and displays the category, name, formatted price, and description.
 
 ## Class 2 — what to expect
 
@@ -20,13 +20,15 @@ A useful mental model for `@State`/`@Binding`: the view that owns a value stores
 
 ## Class 2 Assignment 2 — DishListView
 
-Assignment 2 asks for an array of at least eight `Dish` values, using the five categories Breakfast, Salads, Main Courses, Desserts, and Drinks. The build now contains 10 dishes (two per category) in `DishListView.swift`; each row opens the existing `DishDetailView`. The list is linked from the home menu.
+Assignment 2 asks for at least eight `Dish` values across Breakfast, Salads, Main Courses, Desserts, and Drinks. `DishListView.swift` now contains 10 lemon-themed dishes, two per category, and displays them in a two-column `LazyVGrid`. Every card shows a dish photo, category, name, description, and USD price. Tapping a card passes its `Dish` value to `DishDetailView` through `NavigationLink`.
 
-The iPhone Simulator build succeeded, and I verified the five sections and a dish-to-detail navigation in Device Hub. The assignment submission draft and simulator evidence are saved in the course iCloud folder under `MDI1 103 - Week 2`.
+The cards use compact, 104-point image areas with `.resizable()`, `.scaledToFill()`, a fixed frame, and `.clipped()`. The photo assets are included in `Assets.xcassets`; AI-generated food photos are disclosed in the assignment report. A plus button adds a Lemon Pepper Shrimp Bowl daily special to the `@State` array once.
+
+The updated iOS Simulator build succeeded and launched on iPhone 18 Pro Max. The revised assignment report and current grid/detail screenshots are saved under `MDI1 103 - Week 2` in the course iCloud folder.
 
 ## Bring to class
 
 - Open `LittleRestaurant.xcodeproj`; the active scheme and simulator are LittleRestaurant / iPhone 18 Pro Max.
 - The Class 1 detail screen is available from the home menu under **Featured Dish**.
 - Be ready to explain when state belongs to a parent vs when a child needs a binding, and how a subclass can override inherited behavior.
-- After class, capture the required assignment evidence and finish `DishListView` before Class 3.
+- Assignment 2 is ready for resubmission after the revised document is uploaded in Canvas.
