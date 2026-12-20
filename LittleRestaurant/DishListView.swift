@@ -4,6 +4,9 @@ import SwiftUI
 struct DishListView: View {
     @State private var dishes = Self.menuDishes
     @State private var hasAddedSpecial = false
+    @State private var selectedCategory = "All"
+
+    private let categories = ["All", "Breakfast", "Salads", "Main Courses", "Desserts", "Drinks"]
 
     /// Ten distinct dishes, with two in each of the five required categories.
     private static let menuDishes: [Dish] = [
@@ -92,6 +95,11 @@ struct DishListView: View {
         imageName: "LemonPepperShrimpBowl"
     )
 
+    private var filteredDishes: [Dish] {
+        guard selectedCategory != "All" else { return dishes }
+        return dishes.filter { $0.category == selectedCategory }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -103,8 +111,38 @@ struct DishListView: View {
                     .padding(.top, 8)
                     .accessibilityAddTraits(.isHeader)
 
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(categories, id: \.self) { category in
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    selectedCategory = category
+                                }
+                            } label: {
+                                Text(category)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(selectedCategory == category ? LittleLemonTheme.ivory : LittleLemonTheme.deepOlive)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 10)
+                                    .background {
+                                        Capsule()
+                                            .fill(selectedCategory == category ? LittleLemonTheme.olive : LittleLemonTheme.ivory)
+                                    }
+                                    .overlay {
+                                        Capsule()
+                                            .stroke(LittleLemonTheme.olive.opacity(selectedCategory == category ? 0 : 0.28), lineWidth: 1)
+                                    }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selectedCategory == category ? .isSelected : [])
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .accessibilityLabel("Filter dishes by category")
+
                 LazyVGrid(columns: columns, alignment: .center, spacing: 14) {
-                    ForEach(dishes, id: \.name) { dish in
+                    ForEach(filteredDishes, id: \.name) { dish in
                         NavigationLink {
                             DishDetailView(dish: dish)
                         } label: {
