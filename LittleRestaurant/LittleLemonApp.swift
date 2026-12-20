@@ -9,7 +9,7 @@ struct Lemon_RestaurantApp: App {
     var body: some Scene {
         // WindowGroup hosts the first screen of the app.
         WindowGroup {
-            MenuView()
+            SplashView()
         }
     }
 }

@@ -123,7 +123,7 @@ struct DishListView: View {
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(selectedCategory == category ? LittleLemonTheme.ivory : LittleLemonTheme.deepOlive)
                                     .padding(.horizontal, 16)
-                                    .padding(.vertical, 10)
+                                    .frame(minHeight: 44)
                                     .background {
                                         Capsule()
                                             .fill(selectedCategory == category ? LittleLemonTheme.olive : LittleLemonTheme.ivory)
@@ -139,10 +139,9 @@ struct DishListView: View {
                     }
                     .padding(.vertical, 2)
                 }
-                .accessibilityLabel("Filter dishes by category")
 
                 LazyVGrid(columns: columns, alignment: .center, spacing: 14) {
-                    ForEach(filteredDishes, id: \.name) { dish in
+                    ForEach(filteredDishes) { dish in
                         NavigationLink {
                             DishDetailView(dish: dish)
                         } label: {

@@ -15,6 +15,6 @@ Canvas asks `DishListView` to show a horizontal category menu and filter dishes 
 - On the iPhone 18 Pro Max simulator, selecting Salads reduced the grid to Lemon Pepper Chicken Salad and Lemon Pepper Chickpea Salad.
 - Screenshots and the assignment report are saved under the iCloud course folder `MDI1 103 - Week 3`.
 
-## Submission status
+## Course integration
 
-Canvas lists no due date, while the assignment instructions say work is due on the day Session 3 is held by 11:59 p.m. The Canvas grade view showed Assignment 3 unsubmitted when reviewed on December 19, 2026. The submission report is prepared as a draft; it has not been uploaded.
+The shared model lives in `Models/Dish.swift`. Each dish has a stable UUID for its lifetime, so filtering no longer relies on unique display names. The Session 4 welcome screen opens the grid through Visit Menu. More restaurant tools expands the earlier exercises.
