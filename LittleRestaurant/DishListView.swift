@@ -2,14 +2,14 @@ import SwiftUI
 
 /// A two-column menu of dishes grouped by the Assignment 2 data categories.
 struct DishListView: View {
-    @State private var dishes = Self.menuDishes
-    @State private var hasAddedSpecial = false
+    @Binding var dishes: [Dish]
+    @State private var showAddDish = false
     @State private var selectedCategory = "All"
 
     private let categories = ["All", "Breakfast", "Salads", "Main Courses", "Desserts", "Drinks"]
 
     /// Ten distinct dishes, with two in each of the five required categories.
-    private static let menuDishes: [Dish] = [
+    static let menuDishes: [Dish] = [
         Dish(
             name: "Lemon Pepper Avocado Toast",
             category: "Breakfast",
@@ -87,14 +87,6 @@ struct DishListView: View {
         GridItem(.flexible(), spacing: 14)
     ]
 
-    private static let dailySpecial = Dish(
-        name: "Lemon Pepper Shrimp Bowl",
-        category: "Main Courses",
-        price: 20.00,
-        description: "Lemon pepper shrimp over herbed rice with greens and fresh lemon.",
-        imageName: "LemonPepperShrimpBowl"
-    )
-
     private var filteredDishes: [Dish] {
         guard selectedCategory != "All" else { return dishes }
         return dishes.filter { $0.category == selectedCategory }
@@ -155,29 +147,18 @@ struct DishListView: View {
             .padding(.bottom, 20)
         }
         .background(LittleLemonTheme.parchment.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 6) {
-                Button(action: addDailySpecial) {
-                    Image(systemName: hasAddedSpecial ? "checkmark" : "plus")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(LittleLemonTheme.olive)
-                        .frame(width: 54, height: 54)
-                        .background(LittleLemonTheme.ivory, in: Circle())
-                        .overlay(Circle().stroke(LittleLemonTheme.olive.opacity(0.25), lineWidth: 1))
-                }
-                .disabled(hasAddedSpecial)
-                .accessibilityLabel(hasAddedSpecial ? "Daily special added" : "Add today's dish special")
-
-                if hasAddedSpecial {
-                    Text("Lemon Pepper Shrimp Bowl added")
-                        .font(.caption)
-                        .foregroundStyle(LittleLemonTheme.deepOlive)
-                }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Add dish", systemImage: "plus") { showAddDish = true }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.top, 8)
-            .padding(.bottom, 4)
-            .background(.ultraThinMaterial)
+        }
+        .sheet(isPresented: $showAddDish) {
+            AddDishViewForm(categories: Array(categories.dropFirst()),
+                            initialCategory: selectedCategory) { dish in
+                dishes.insert(dish, at: 0)
+                // Keep a new dish visible even when another category was active.
+                if selectedCategory != "All" { selectedCategory = dish.category }
+            }
         }
         .navigationTitle("Dish List")
         .navigationBarTitleDisplayMode(.inline)
@@ -242,18 +223,11 @@ struct DishListView: View {
                 .accessibilityHidden(true)
         }
     }
-
-    private func addDailySpecial() {
-        guard !hasAddedSpecial else { return }
-        withAnimation(.easeInOut) {
-            dishes.append(Self.dailySpecial)
-            hasAddedSpecial = true
-        }
-    }
 }
 
 #Preview {
+    @Previewable @State var dishes = DishListView.menuDishes
     NavigationStack {
-        DishListView()
+        DishListView(dishes: $dishes)
     }
 }

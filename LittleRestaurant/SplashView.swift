@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Main navigation hub for the Little Lemon app.
 struct SplashView: View {
+    @State private var dishes = DishListView.menuDishes
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -25,7 +27,7 @@ struct SplashView: View {
 
                     VStack(spacing: 14) {
                         menuLink("Visit Menu", symbol: "list.bullet.rectangle") {
-                            DishListView()
+                            DishListView(dishes: $dishes)
                         }
 
                         DisclosureGroup("More restaurant tools") {
